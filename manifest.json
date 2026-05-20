@@ -1,0 +1,13 @@
+{
+  "name": "Kia EV6 GT-Line Handleiding",
+  "short_name": "EV6 Handleiding",
+  "description": "Gebruikershandleiding voor de Kia EV6 GT-Line",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#05141F",
+  "theme_color": "#05141F",
+  "orientation": "portrait-primary",
+  "lang": "nl",
+  "categories": ["automotive", "utilities"],
+  "icons": []
+}

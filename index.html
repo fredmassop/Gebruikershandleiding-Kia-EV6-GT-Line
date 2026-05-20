@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="nl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="theme-color" content="#05141F">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="EV6 GT-Line">
+<title>Kia EV6 GT-Line — Handleiding</title>
+<link rel="manifest" href="manifest.json">
+<style>
+/* ========================
+   DESIGN TOKENS
+======================== */
+:root {
+  --kia-red: #E40613;
+  --kia-red-dim: #a0040d;
+  --bg: #05141F;
+  --surface: #0D1F2D;
+  --card: #152333;
+  --border: #1E3347;
+  --text: #E2EAF0;
+  --text-dim: #7A96AB;
+  --text-accent: #FFFFFF;
+  --highlight-bg: rgba(250, 210, 50, 0.35);
+  --highlight-border: #FAD232;
+  --bookmark-color: #FAD232;
+  --header-h: 56px;
+  --search-h: 52px;
+  --sidebar-w: 280px;
+  --radius: 10px;
+  --transition: 0.22s ease;
+}
+[data-theme="light"] {
+  --bg: #F0F4F8;
+  --surface: #FFFFFF;
+  --card: #F8FAFB;
+  --border: #D0DCE6;
+  --text: #1A2B38;
+  --text-dim: #5A7080;
+  --text-accent: #05141F;
+}
+
+/* ========================
+   RESET & BASE
+======================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  padding-top: calc(var(--header-h) + var(--search-h));
+}
+a { color: var(--kia-red); text-decoration: none; }
+strong { color: var(--text-accent); }
+::selection { background: var(--highlight-bg); }
+
+/* ========================
+   HEADER
+======================== */
+#app-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--header-h);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  gap: 10px;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.4);
+}
+#menu-btn, #bookmark-list-btn, #theme-btn {
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 20px;
+  padding: 8px;
+  cursor: pointer;
+  border-radius: 8px;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+#menu-btn:hover, #bookmark-list-btn:hover, #theme-btn:hover { background: var(--card); }
+#app-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+#app-logo-kia {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  color: var(--kia-red);
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+#app-logo-model {
+  font-size: 13px;
+  color: var(--text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ========================
+   SEARCH BAR
+======================== */
+#search-bar {
+  position: fixed;
+  top: var(--header-h);
+  left: 0; right: 0;
+  height: var(--search-h);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 14px;
+  z-index: 99;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#search-input {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 8px 16px 8px 40px;
+  color: var(--text);
+  font-size: 15px;
+  outline: none;
+  transition: border-color var(--transition);
+}
+#search-input:focus { border-color: var(--kia-red); }
+#search-icon {
+  position: absolute;
+  left: 26px;
+  color: var(--text-dim);
+  font-size: 16px;
+  pointer-events: none;
+}
+#search-clear {
+  position: absolute;
+  right: 28px;
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  font-size: 18px;
+  cursor: pointer;
+  display: none;
+  padding: 4px 8px;
+}
+
+/* ========================
+   SIDEBAR
+======================== */
+#sidebar {
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  width: var(--sidebar-w);
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  z-index: 200;
+  overflow-y: auto;
+  transform: translateX(-100%);
+  transition: transform var(--transition);
+  padding-bottom: 24px;
+}
+#sidebar.open { transform: translateX(0); }
+#sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 16px 12px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+}
+#sidebar-title { font-size: 14px; font-weight: 700; color: var(--text-dim); letter-spacing: 0.08em; text-transform: uppercase; }
+#sidebar-close {
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  font-size: 22px;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+.chapter-nav-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 10px 16px;
+  gap: 12px;
+  cursor: pointer;
+  border-radius: 0;
+  border-left: 3px solid transparent;
+  transition: all var(--transition);
+}
+.chapter-nav-item:hover, .chapter-nav-item.active {
+  background: var(--card);
+  border-left-color: var(--kia-red);
+}
+.chapter-nav-item.active .chapter-nav-title { color: var(--kia-red); }
+.chapter-nav-num {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--kia-red);
+  min-width: 22px;
+  margin-top: 2px;
+}
+.chapter-nav-title {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+/* ========================
+   OVERLAY
+======================== */
+#overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 190;
+  display: none;
+}
+#overlay.visible { display: block; }
+
+/* ========================
+   MAIN CONTENT
+======================== */
+#content {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 24px 16px 80px;
+}
+
+/* Search results */
+#search-results {
+  display: none;
+  padding: 8px 0;
+}
+#search-results.active { display: block; }
+.search-result-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+.search-result-item:hover { border-color: var(--kia-red); }
+.search-result-chapter { font-size: 11px; color: var(--kia-red); font-weight: 700; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.06em; }
+.search-result-title { font-size: 15px; color: var(--text-accent); font-weight: 600; margin-bottom: 4px; }
+.search-result-snippet { font-size: 13px; color: var(--text-dim); line-height: 1.4; }
+.search-highlight { background: var(--highlight-bg); color: var(--text-accent); border-radius: 2px; padding: 0 2px; }
+#search-empty { text-align: center; padding: 32px; color: var(--text-dim); }
+#search-count { font-size: 13px; color: var(--text-dim); padding: 8px 4px 12px; }
+
+/* Main view */
+#main-view {}
+.chapter {
+  margin-bottom: 40px;
+}
+.chapter-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 0 16px;
+  border-bottom: 2px solid var(--kia-red);
+  margin-bottom: 20px;
+}
+.chapter-number {
+  background: var(--kia-red);
+  color: white;
+  font-size: 13px;
+  font-weight: 800;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.chapter-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-accent);
+  line-height: 1.2;
+}
+
+.section {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  cursor: pointer;
+  gap: 10px;
+}
+.section-header:hover { background: rgba(255,255,255,0.03); }
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-accent);
+  flex: 1;
+}
+.section-toggle {
+  color: var(--text-dim);
+  font-size: 18px;
+  flex-shrink: 0;
+  transition: transform var(--transition);
+}
+.section.collapsed .section-toggle { transform: rotate(-90deg); }
+.section-bm-btn {
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px;
+  flex-shrink: 0;
+  transition: color var(--transition);
+}
+.section-bm-btn.bookmarked { color: var(--bookmark-color); }
+
+.section-body {
+  padding: 4px 16px 16px;
+  overflow: hidden;
+}
+.section.collapsed .section-body { display: none; }
+
+.section-body p { margin-bottom: 10px; color: var(--text); }
+.section-body ul, .section-body ol { padding-left: 20px; margin-bottom: 10px; }
+.section-body li { margin-bottom: 6px; color: var(--text); }
+.section-body h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--kia-red);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 14px 0 8px;
+}
+.section-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+  font-size: 14px;
+}
+.section-body th {
+  background: var(--surface);
+  color: var(--text-dim);
+  padding: 8px 10px;
+  text-align: left;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.section-body td {
+  padding: 8px 10px;
+  border-top: 1px solid var(--border);
+  color: var(--text);
+}
+.section-body tr:hover td { background: rgba(255,255,255,0.02); }
+
+.info-box {
+  background: rgba(228, 6, 19, 0.08);
+  border-left: 3px solid var(--kia-red);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  margin: 12px 0;
+  font-size: 14px;
+}
+.info-box.tip {
+  background: rgba(250, 210, 50, 0.08);
+  border-left-color: var(--bookmark-color);
+}
+.info-box.warning {
+  background: rgba(255, 100, 0, 0.08);
+  border-left-color: #FF6400;
+}
+.info-box strong { display: block; margin-bottom: 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+.info-box.tip strong { color: var(--bookmark-color); }
+.info-box.warning strong { color: #FF6400; }
+.info-box p { margin-bottom: 0; }
+
+.spec-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 10px 0;
+}
+.spec-item {
+  background: var(--surface);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.spec-label { font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+.spec-value { font-size: 16px; font-weight: 700; color: var(--text-accent); }
+.spec-unit { font-size: 12px; color: var(--text-dim); margin-left: 2px; }
+
+/* Highlighted text (user-applied) */
+.user-highlight { background: var(--highlight-bg); border-bottom: 2px solid var(--highlight-border); border-radius: 2px; }
+
+/* ========================
+   HIGHLIGHT TOOLBAR
+======================== */
+#highlight-toolbar {
+  display: none;
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  padding: 8px 16px;
+  gap: 16px;
+  align-items: center;
+  z-index: 150;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  white-space: nowrap;
+}
+#highlight-toolbar.visible { display: flex; }
+#highlight-toolbar button {
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 14px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+#highlight-toolbar button:hover { background: var(--card); }
+#highlight-apply { color: var(--bookmark-color) !important; font-weight: 600; }
+#highlight-remove { color: var(--kia-red) !important; }
+
+/* ========================
+   FAB
+======================== */
+#fab {
+  position: fixed;
+  bottom: 24px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 140;
+}
+.fab-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.fab-btn:hover { transform: scale(1.08); box-shadow: 0 6px 20px rgba(0,0,0,0.5); }
+#fab-top { background: var(--surface); color: var(--text-dim); border: 1px solid var(--border); }
+#fab-highlight { background: var(--bookmark-color); color: #1A1000; }
+#fab-highlight.active { background: var(--kia-red); color: white; }
+
+/* ========================
+   BOOKMARKS MODAL
+======================== */
+#bm-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: none;
+  align-items: flex-end;
+}
+#bm-modal.open { display: flex; }
+#bm-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+}
+#bm-panel {
+  position: relative;
+  width: 100%;
+  max-height: 70vh;
+  background: var(--surface);
+  border-radius: 20px 20px 0 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+#bm-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+#bm-panel-title { font-size: 17px; font-weight: 700; color: var(--text-accent); }
+#bm-close { background: none; border: none; color: var(--text-dim); font-size: 22px; cursor: pointer; }
+#bm-list { overflow-y: auto; padding: 12px 16px 24px; }
+.bm-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: var(--card);
+  border-radius: 10px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  gap: 12px;
+}
+.bm-item:hover { border-left: 3px solid var(--kia-red); }
+.bm-item-text { flex: 1; }
+.bm-item-chapter { font-size: 11px; color: var(--kia-red); font-weight: 700; text-transform: uppercase; margin-bottom: 2px; }
+.bm-item-title { font-size: 15px; color: var(--text-accent); }
+.bm-remove { background: none; border: none; color: var(--text-dim); font-size: 16px; cursor: pointer; padding: 4px; }
+#bm-empty { text-align: center; padding: 40px 20px; color: var(--text-dim); }
+
+/* ========================
+   BACK TO TOP
+======================== */
+#back-top-bar {
+  text-align: center;
+  padding: 6px;
+  color: var(--text-dim);
+  font-size: 13px;
+  display: none;
+}
+
+/* ========================
+   RESPONSIVE
+======================== */
+@media (min-width: 680px) {
+  .spec-grid { grid-template-columns: 1fr 1fr 1fr; }
+}
+@media (min-width: 900px) {
+  #sidebar { transform: translateX(0); }
+  body { padding-left: var(--sidebar-w); }
+  #app-header { left: var(--sidebar-w); }
+  #search-bar { left: var(--sidebar-w); }
+  #menu-btn { display: none; }
+  #overlay { display: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="app-header">
+  <button id="menu-btn" aria-label="Menu">☰</button>
+  <div id="app-logo">
+    <span id="app-logo-kia">KIA</span>
+    <span id="app-logo-model">EV6 GT-Line — Handleiding</span>
+  </div>
+  <button id="theme-btn" title="Thema wisselen">🌙</button>
+  <button id="bookmark-list-btn" title="Bladwijzers">🔖</button>
+</header>
+
+<!-- SEARCH BAR -->
+<div id="search-bar">
+  <span id="search-icon">🔍</span>
+  <input type="search" id="search-input" placeholder="Zoek op onderwerp…" autocomplete="off" spellcheck="false">
+  <button id="search-clear">×</button>
+</div>
+
+<!-- SIDEBAR -->
+<nav id="sidebar" aria-label="Hoofdstukken">
+  <div id="sidebar-header">
+    <span id="sidebar-title">Inhoud</span>
+    <button id="sidebar-close" aria-label="Sluit menu">×</button>
+  </div>
+  <div id="chapter-nav"></div>
+</nav>
+<div id="overlay"></div>
+
+<!-- MAIN CONTENT -->
+<main id="content">
+  <div id="search-results">
+    <div id="search-count"></div>
+    <div id="search-list"></div>
+    <div id="search-empty" style="display:none">Geen resultaten gevonden.</div>
+  </div>
+  <div id="main-view"></div>
+</main>
+
+<!-- FLOATING ACTIONS -->
+<div id="fab">
+  <button class="fab-btn" id="fab-top" title="Naar boven" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+  <button class="fab-btn" id="fab-highlight" title="Markeermodus aan/uit">✏️</button>
+</div>
+
+<!-- HIGHLIGHT TOOLBAR -->
+<div id="highlight-toolbar">
+  <span style="color:var(--text-dim);font-size:13px">Geselecteerde tekst:</span>
+  <button id="highlight-apply">✦ Markeren</button>
+  <button id="highlight-remove">✕ Verwijder markering</button>
+  <button id="highlight-cancel">Annuleren</button>
+</div>
+
+<!-- BOOKMARKS MODAL -->
+<div id="bm-modal" role="dialog" aria-modal="true">
+  <div id="bm-backdrop"></div>
+  <div id="bm-panel">
+    <div id="bm-panel-header">
+      <span id="bm-panel-title">🔖 Bladwijzers</span>
+      <button id="bm-close">×</button>
+    </div>
+    <div id="bm-list"></div>
+  </div>
+</div>
+
+<script>
+// ============================
+// CONTENT DATA
+// ============================
+const CHAPTERS = [
+{
+  id: 'ch1', num: '1', title: 'Veiligheid',
+  sections: [
+    { id: 's101', title: 'Veiligheidsgordels', content: `
+      <p>De Kia EV6 GT-Line is uitgerust met driepoints veiligheidsgordels op alle zitplaatsen. Gebruik altijd de veiligheidsgordel, ook bij korte ritten.</p>
+      <h3>De gordel aanleggen</h3>
+      <ol>
+        <li>Trek de gordel langzaam naar voren vanuit de houder aan de B-stijl.</li>
+        <li>Schuif de gesptong in de gordelgesp tot u een klik hoort.</li>
+        <li>Controleer of de gordel plat over uw schouder en borst loopt — niet achter uw arm of rug.</li>
+        <li>Trek de gordel strak over uw heupen, niet over de buik.</li>
+      </ol>
+      <h3>Gordelspanner en -begrenzer</h3>
+      <p>Bij een botsing spannen pyrotechnische gordelspanners de gordel direct aan. Tegelijkertijd beperkt de gordelbegrenzer de kracht op de borst. Deze systemen zijn eenmalig en dienen vervangen te worden na een ernstig ongeluk.</p>
+      <div class="info-box warning"><strong>⚠ Waarschuwing</strong><p>Leg nooit de gordel om een slapend kind of trek de gordel onder uw arm door. Draag de gordel nooit over de nek of achter uw rug.</p></div>
+      <h3>Gordelherinnering</h3>
+      <p>Wanneer de bestuurder of passagier de gordel niet draagt, geeft het instrument cluster een visueel signaal en een geluidssignaal. Alle inzittenden dienen de gordel te dragen.</p>
+    `},
+    { id: 's102', title: 'Airbags (SRS)', content: `
+      <p>De EV6 GT-Line is uitgerust met een geavanceerd airbag-systeem (Supplemental Restraint System):</p>
+      <ul>
+        <li><strong>Voorairbags (bestuurder + passagier):</strong> aan de voorzijde van het stuur en het dashboard.</li>
+        <li><strong>Zijairbags:</strong> ingebouwd in de buitenkant van de voorstoelen, beschermen borst en heupen.</li>
+        <li><strong>Gordijnairbags:</strong> langs het dak van voor naar achter, beschermen hoofd bij zijdelingse botsing of kanteling.</li>
+        <li><strong>Knieairbag bestuurder:</strong> onder het stuurwiel, beschermt knieën en onderbenen.</li>
+      </ul>
+      <div class="info-box warning"><strong>⚠ Waarschuwing</strong><p>Monteer nooit een achterwaarts gerichte kinderstoel op de bijrijdersstoel als de passagier-airbag actief is. Schakel de airbag uit via het menu of gebruik de achterbank voor kinderstoelen.</p></div>
+      <h3>Airbag deactivering passagier</h3>
+      <p>De passagier-airbag kan via het infotainmentsysteem worden gedeactiveerd: <em>Instellingen → Veiligheid → Passagier-airbag</em>. Het dashboard lampje <strong>AIRBAG OFF</strong> brandt wanneer de airbag uitgeschakeld is.</p>
+      <div class="info-box"><strong>ℹ Let op</strong><p>Airbags zijn aanvulling op de gordel — ze werken niet goed zonder gordel. Houd een veilige afstand tot het stuurwiel (minimaal 25 cm).</p></div>
+    `},
+    { id: 's103', title: 'Kinderveiligheidsslot', content: `
+      <p>De achterdeuren zijn voorzien van een kinderveiligheidsslot dat voorkomt dat de deuren van binnenuit worden geopend.</p>
+      <h3>Activeren</h3>
+      <ol>
+        <li>Open de achterdeur.</li>
+        <li>Draai de schakelaar op de zijkant van de deur (bij de vergrendeling) naar de vergrendelde positie met een sleutel of muntstuk.</li>
+        <li>Sluit de deur. De deur kan nu alleen van buitenaf worden geopend.</li>
+      </ol>
+      <h3>ISOFIX bevestigingspunten</h3>
+      <p>De EV6 GT-Line heeft ISOFIX-bevestigingspunten op de buitenste achterplaatsen. Monteer alleen ISOFIX-goedgekeurde kinderzitjes. De ISOFIX-symbolen zijn zichtbaar achter de stoelkussenrug.</p>
+    `}
+  ]
+},
+{
+  id: 'ch2', num: '2', title: 'Aan de slag',
+  sections: [
+    { id: 's201', title: 'Slimme toegang & Smart Key', content: `
+      <p>De EV6 GT-Line is standaard voorzien van sleutelvrij instappen en starten (Smart Key). De sleutel communiceert draadloos met het voertuig.</p>
+      <h3>Ontgrendelen</h3>
+      <ul>
+        <li><strong>Automatisch:</strong> Nader het voertuig met de Smart Key op zak — de deurgrepen verlichten en de deuren ontgrendelen automatisch.</li>
+        <li><strong>Handmatig:</strong> Druk op de ontgrendelknop op de sleutel.</li>
+        <li><strong>Noodsleutel:</strong> Trek de mechanische reservesleutel uit de Smart Key voor handmatig openen van de bestuurdersdeur.</li>
+      </ul>
+      <h3>Vergrendelen</h3>
+      <ul>
+        <li>Druk op de vergrendelknop op de sleutel.</li>
+        <li>Raak de achterkant van de deurgreep aan (uitpandige touchsensor).</li>
+        <li>Vergrendeling via de Kia Connect app op uw telefoon.</li>
+      </ul>
+      <h3>Digitale sleutel (Kia Digital Key)</h3>
+      <p>Met de Kia Connect app op een compatibele Android- of iPhone kunt u uw telefoon als sleutel gebruiken via NFC of UWB. Stel dit in via <em>Kia Connect → Digitale sleutel → Toevoegen</em>.</p>
+      <div class="info-box tip"><strong>💡 Tip</strong><p>U kunt meerdere digitale sleutels aanmaken en delen. Handig als meerdere personen de auto gebruiken.</p></div>
+      <h3>Vergeten sleutel detectie</h3>
+      <p>Als de Smart Key in de auto achterblijft wanneer u de auto verlaat, geeft het systeem een waarschuwing via het dashboard en een geluidssignaal.</p>
+    `},
+    { id: 's202', title: 'De auto starten en stoppen', content: `
+      <p>De EV6 GT-Line start volledig elektrisch — er is geen traditioneel startgeluid.</p>
+      <h3>Starten</h3>
+      <ol>
+        <li>Zorg dat de Smart Key in het voertuig aanwezig is.</li>
+        <li>Zet uw voet op de rem.</li>
+        <li>Druk op de <strong>START/STOP</strong> knop op de middenconsole.</li>
+        <li>Het instrument cluster licht op en <strong>"READY"</strong> verschijnt — de auto is rijklaar.</li>
+      </ol>
+      <div class="info-box"><strong>ℹ Let op</strong><p>Als READY niet verschijnt maar alleen de instrumenten oplichten, staat de auto in de ACC (accessoires) stand. Zet de voet op de rem en druk opnieuw op START.</p></div>
+      <h3>Stoppen</h3>
+      <ol>
+        <li>Stop het voertuig volledig.</li>
+        <li>Zet de versnelling op <strong>P</strong>.</li>
+        <li>Druk op START/STOP — de auto schakelt uit.</li>
+        <li>De auto vergrendelt automatisch wanneer u wegloopt met de Smart Key.</li>
+      </ol>
+      <h3>Tijdelijk verlaten (Utility Mode)</h3>
+      <p>Wilt u de airco, muziek of laadpunt actief houden zonder te rijden? Activeer de <strong>Utility Mode</strong> via het infotainmentscherm (<em>EV → Utility Mode</em>). De accucapaciteit daalt langzaam.</p>
+    `},
+    { id: 's203', title: 'Versnellingspook (Electronic Shift-by-Wire)', content: `
+      <p>De EV6 GT-Line heeft een elektronisch shift-by-wire systeem. Er zijn geen mechanische koppelingen tussen de hendel en de aandrijflijn.</p>
+      <div class="spec-grid">
+        <div class="spec-item"><div class="spec-label">P — Parkeer</div><div class="spec-value">Vergrendeld</div></div>
+        <div class="spec-item"><div class="spec-label">R — Achteruit</div><div class="spec-value">Rijden terug</div></div>
+        <div class="spec-item"><div class="spec-label">N — Neutraal</div><div class="spec-value">Vrij (afslepen)</div></div>
+        <div class="spec-item"><div class="spec-label">D — Rijden</div><div class="spec-value">Vooruit rijden</div></div>
+      </div>
+      <h3>Automatisch parkeerrem</h3>
+      <p>De elektronische parkeerrem (EPB) activeert automatisch wanneer de auto in P wordt gezet of wordt uitgeschakeld. De rode knop op de middenconsole (<strong>P</strong>) activeert of deactiveert handmatig.</p>
+      <h3>Auto Hold</h3>
+      <p>Met <strong>Auto Hold</strong> ingeschakeld houdt de auto automatisch stil op een helling zonder dat u de rem ingedrukt hoeft te houden. Activeer via de <strong>HOLD</strong>-knop naast de versnellingspook. Druk het gaspedaal in om weg te rijden.</p>
+    `},
+    { id: 's204', title: 'Stuurwiel & bedieningsknoppen', content: `
+      <p>Het multifunctionele verwarmde stuurwiel (standaard bij GT-Line) heeft directe knoppen voor de meest gebruikte functies.</p>
+      <h3>Linkerzijde stuurwiel</h3>
+      <ul>
+        <li><strong>▲▼ (Volume):</strong> audiovolume omhoog/omlaag</li>
+        <li><strong>◄► (Media):</strong> vorige/volgende nummer of radiostation</li>
+        <li><strong>Telefoon ✆:</strong> oproep beantwoorden</li>
+        <li><strong>Telefoon ✕:</strong> oproep beëindigen/weigeren</li>
+      </ul>
+      <h3>Rechterzijde stuurwiel</h3>
+      <ul>
+        <li><strong>Cruise ▲▼:</strong> snelheidsinstelling cruise control</li>
+        <li><strong>RES/SET:</strong> cruise control hervatten/instellen</li>
+        <li><strong>CANCEL:</strong> cruise control uitschakelen</li>
+        <li><strong>MODE:</strong> weergave instrument cluster wisselen</li>
+        <li><strong>Microfoon 🎤:</strong> spraakbesturing activeren (Kia Voice / Hello Kia)</li>
+      </ul>
+      <h3>Stuurwielverstelling</h3>
+      <p>Het stuurwiel is elektrisch verstelbaar in hoogte en diepte via het verstelwiel links onder het stuurwiel. Sla uw voorkeurspositie op in de bestuurderprofielen.</p>
+    `}
+  ]
+},
+{
+  id: 'ch3', num: '3', title: 'Instrumentenpaneel',
+  sections: [
+    { id: 's301', title: 'Digitale instrumentencluster (12,3")', content: `
+      <p>De EV6 GT-Line heeft een volledig digitale instrumentencluster van 12,3 inch die naadloos overvloeit in het 12,3" infotainmentscherm (Panoramisch Curved Display).</p>
+      <h3>Weergavemodi</h3>
+      <ul>
+        <li><strong>GT-Line Sport:</strong> rood accentkleur met rijprestaties centraal</li>
+        <li><strong>Eco:</strong> groen met nadruk op stroomverbruik en bereik</li>
+        <li><strong>Normal:</strong> standaard weergave met alle informatie</li>
+        <li><strong>Personal:</strong> aanpasbare layout naar eigen voorkeur</li>
+      </ul>
+      <p>Wissel de weergave met de <strong>MODE</strong>-knop op het stuurwiel of via het touchscreen.</p>
+      <h3>Informatie op het cluster</h3>
+      <ul>
+        <li>Rijsnelheid (analoog en digitaal)</li>
+        <li>Vermogensmeter (stroomverbruik/-regeneratie)</li>
+        <li>Laadstatus accu (%)</li>
+        <li>Resterend bereik (km)</li>
+        <li>Navigatiekaart (bij actieve route)</li>
+        <li>ADAS-status (rijhulpsystemen)</li>
+        <li>Rijmodus (Eco/Normal/Sport/Snow)</li>
+        <li>Buitentemperatuur</li>
+      </ul>
+    `},
+    { id: 's302', title: 'Head-Up Display (HUD)', content: `
+      <p>De EV6 GT-Line is standaard (of optioneel, afhankelijk van configuratie) voorzien van een Head-Up Display dat informatie projecteert op het raam in uw blikveld.</p>
+      <h3>Weergegeven informatie</h3>
+      <ul>
+        <li>Actuele rijsnelheid</li>
+        <li>Snelheidslimiet (via navigatie of verkeersbordherkenning)</li>
+        <li>Navigatiepijlen en instructies</li>
+        <li>Smart Cruise Control status en ingestelde snelheid</li>
+        <li>Meldingen rijhulpsystemen</li>
+      </ul>
+      <h3>Instellen</h3>
+      <p>Hoogte en helderheid van de HUD kunt u aanpassen via <em>Instellingen → Instrument Cluster → Head-Up Display</em>. Het HUD kan ook volledig worden uitgeschakeld.</p>
+      <div class="info-box tip"><strong>💡 Tip</strong><p>Polariserende zonnebrillen (zoals veel rijzonnebrillen) kunnen de HUD-weergave verminderen of onzichtbaar maken.</p></div>
+    `},
+    { id: 's303', title: 'Waarschuwingslampjes — overzicht', content: `
+      <p>Hieronder de meest voorkomende lampjes in het instrumentenpaneel:</p>
+      <table>
+        <tr><th>Symbool</th><th>Kleur</th><th>Betekenis</th></tr>
+        <tr><td>🔋 Accu laag</td><td>Rood</td><td>Acculading kritiek laag — laad onmiddellijk op</td></tr>
+        <tr><td>⚡ EV Systeem</td><td>Rood</td><td>Storing in het elektrisch aandrijfsysteem — bezoek dealer</td></tr>
+        <tr><td>🌡 Accu Temp</td><td>Rood/Oranje</td><td>Accutemperatuur buiten bereik — rijden beperkt</td></tr>
+        <tr><td>⚠ TPMS</td><td>Geel</td><td>Bandenspanning te laag — controleer banden</td></tr>
+        <tr><td>ABS</td><td>Geel</td><td>ABS storing — remmen functioneert wel, maar zonder ABS</td></tr>
+        <tr><td>EPB</td><td>Rood</td><td>Elektronische parkeerrem actief</td></tr>
+        <tr><td>⛽ 12V</td><td>Rood</td><td>12V hulpaccu spanning laag</td></tr>
+        <tr><td>ESC OFF</td><td>Geel</td><td>Stabiliteitsprogramma uitgeschakeld</td></tr>
+        <tr><td>READY</td><td>Groen</td><td>Voertuig rijklaar</td></tr>
+        <tr><td>🔌 Laden</td><td>Blauw/Groen</td><td>Voertuig wordt opgeladen</td></tr>
+      </table>
+      <div class="info-box warning"><strong>⚠ Rood lampje</strong><p>Een rood waarschuwingslampje vereist onmiddellijke actie. Stop veilig, schakel de auto uit en raadpleeg de handleiding of uw Kia-dealer.</p></div>
+    `}
+  ]
+},
+{
+  id: 'ch4', num: '4', title: 'Elektrisch rijden',
+  sections: [
+    { id: 's401', title: 'De hoogspanningsaccu', content: `
+      <p>De Kia EV6 GT-Line is uitgerust met een lithium-ion polymeer hoogspanningsaccu van <strong>77,4 kWh bruto (netto ±74 kWh)</strong>.</p>
+      <div class="spec-grid">
+        <div class="spec-item"><div class="spec-label">Capaciteit (bruto)</div><div class="spec-value">77,4<span class="spec-unit">kWh</span></div></div>
+        <div class="spec-item"><div class="spec-label">Spanning</div><div class="spec-value">697<span class="spec-unit">V</span></div></div>
+        <div class="spec-item"><div class="spec-label">Cellen</div><div class="spec-value">Pouch</div></div>
+        <div class="spec-item"><div class="spec-label">Accubeheer</div><div class="spec-value">BMS actief</div></div>
+      </div>
+      <h3>Optimaal accubeheer</h3>
+      <ul>
+        <li><strong>Dagelijks gebruik:</strong> laad bij voorkeur tot 80% voor maximale acculevensduur.</li>
+        <li><strong>Lange ritten:</strong> laad tot 100% kort voor vertrek — houd 100% niet langdurig vol.</li>
+        <li><strong>Minimumgrens:</strong> voorkom diep ontladen (onder 10%). Het BMS beperkt rijden automatisch bij een te lage lading.</li>
+        <li><strong>Temperatuur:</strong> de accu presteert het best tussen 20°C en 35°C. Bij kou neemt het bereik af. Gebruik vooraf conditioneren om de accu op temperatuur te brengen vóór het laden of rijden.</li>
+      </ul>
+      <h3>Accugarantie</h3>
+      <p>De hoogspanningsaccu valt onder de uitgebreide Kia-garantie: <strong>7 jaar of 150.000 km</strong>, tot minimaal 70% resterende capaciteit.</p>
+      <div class="info-box tip"><strong>💡 Tip</strong><p>Het Batterij Management Systeem (BMS) beschermt de accu automatisch tegen overladen, te diep ontladen en oververhitting. U hoeft hier geen speciale actie voor te ondernemen.</p></div>
+    `},
+    { id: 's402', title: 'Rijbereik & verbruik', content: `
+      <p>Het werkelijk haalbare bereik is afhankelijk van rijstijl, temperatuur, snelheid en gebruik van klimaatregeling.</p>
+      <div class="spec-grid">
+        <div class="spec-item"><div class="spec-label">WLTP bereik (AWD)</div><div class="spec-value">484<span class="spec-unit">km</span></div></div>
+        <div class="spec-item"><div class="spec-label">WLTP bereik (2WD)</div><div class="spec-value">528<span class="spec-unit">km</span></div></div>
+        <div class="spec-item"><div class="spec-label">Gemiddeld verbruik</div><div class="spec-value">≈16<span class="spec-unit">kWh/100km</span></div></div>
+        <div class="spec-item"><div class="spec-label">Snelweg (130 km/h)</div><div class="spec-value">≈23<span class="spec-unit">kWh/100km</span></div></div>
+      </div>
+      <h3>Bereik verlengen — tips</h3>
+      <ul>
+        <li>Rijd in <strong>Eco-modus</strong> voor maximaal bereik</li>
+        <li>Gebruik regeneratief remmen (I-Pedal) om energie terug te winnen</li>
+        <li>Verlaag de airco-temperatuur of gebruik stoelverwarming in plaats van cabineverwarming</li>
+        <li>Rijd op snelwegen met ±110 km/h i.p.v. 130 km/h — scheelt 15-20% bereik</li>
+        <li>Gebruik de <strong>Eco-rijhulp</strong> die u adviseert eerder van het gaspedaal te gaan</li>
+        <li>Plan laadstops bij DC-snelladers op lange ritten via de navigatie (<em>EV Routeplanning</em>)</li>
+      </ul>
+    `},
+    { id: 's403', title: 'Rijmodi (Drive Mode)', content: `
+      <p>Druk op de <strong>DRIVE MODE</strong>-knop op de middenconsole om de rijmodus te wisselen. De modus beïnvloedt gas- en remrespons, stuurgevoel en energiemanagement.</p>
+      <h3>Beschikbare modi</h3>
+      <ul>
+        <li><strong>Eco:</strong> gasrespons gedempter, airco beperkt, maximale energieterugwinning. Ideaal voor stadsverkeer en maximaal bereik.</li>
+        <li><strong>Normal:</strong> standaard balans tussen rijplezier en efficiëntie. Geschikt voor dagelijks gebruik.</li>
+        <li><strong>Sport:</strong> directere gasrespons, zwaarder stuurgevoel, scherpere regeneratie. Ideaal voor sportief rijden. Hogere accutemperatuur mogelijk bij intensief gebruik.</li>
+        <li><strong>Snow:</strong> verminderd vermogen voor betere tractie op glad wegdek. Tractiecontrole is actiever. Inschakelen bij sneeuw of ijs.</li>
+        <li><strong>My Drive:</strong> sla uw eigen instellingen op (gas, stuurgevoel, regeneratie).</li>
+      </ul>
+      <div class="info-box tip"><strong>💡 GT-Line tip</strong><p>De GT-Line heeft een bijzonder sportief afgesteld Sport-rijgedrag. Het systeem maakt optimaal gebruik van het torque-vectoring (bij AWD) voor scherp insturen in bochten.</p></div>
+    `},
+    { id: 's404', title: 'Regeneratief remmen & i-Pedal', content: `
+      <p>De EV6 GT-Line zet bewegingsenergie om in elektrische energie bij het lossen van het gaspedaal. Dit heet regeneratief remmen (recuperatie).</p>
+      <h3>Regeneratieniveaus instellen</h3>
+      <p>Gebruik de <strong>pedaaltjes achter het stuurwiel</strong> (paddle shifters) om het niveau in te stellen:</p>
+      <ul>
+        <li><strong>Niveau 0:</strong> vrij uitrijden, geen regeneratie (zoals een benzineauto)</li>
+        <li><strong>Niveau 1:</strong> lichte vertraging bij lossen gaspedaal</li>
+        <li><strong>Niveau 2:</strong> matige vertraging</li>
+        <li><strong>Niveau 3:</strong> sterke vertraging — meest energie terugwinning</li>
+        <li><strong>i-Pedal:</strong> rijdt volledig tot stilstand op één pedaal. Activeer met langdurig indrukken van de rechter paddle shifter.</li>
+      </ul>
+      <h3>Auto-regeneratief remmen</h3>
+      <p>Met de <strong>Intelligente Adaptieve Cruise Control</strong> past het systeem automatisch het regeneratieniveau aan op basis van de afstand tot een voorganger of bochten in de navigatieroute.</p>
+      <div class="info-box tip"><strong>💡 Tip</strong><p>Rijden op i-Pedal verlengd de levensduur van de conventionele remmen aanzienlijk, omdat u minder van de mechanische remmen gebruik maakt.</p></div>
+    `}
+  ]
+},
+{
+  id: 'ch5', num: '5', title: 'Laden',
+  sections: [
+    { id: 's501', title: 'Laadpoort & aansluiting', content: `
+      <p>De laadpoort bevindt zich aan de <strong>voorzijde rechts</strong> (passagierszijde) van de EV6 GT-Line. Druk op het laadklepje om de klep te openen.</p>
+      <h3>Laadstandaarden</h3>
+      <ul>
+        <li><strong>AC (links):</strong> Type 2 aansluiting voor thuisladen en openbare AC-laadpalen</li>
+        <li><strong>DC (rechts):</strong> CCS Combo 2 (Combined Charging System) voor gelijkstroomschnellladen</li>
+      </ul>
+      <div class="info-box"><strong>ℹ Let op</strong><p>Verwijder de laadkabel altijd vóór het wegrijden. Bij een vergrendelde kabel: ontgrendel via de auto (scherm), de app of de ontgrendelknop aan de laadpoort.</p></div>
+    `},
+    { id: 's502', title: 'Thuisladen (AC)', content: `
+      <p>Thuis laadt u de EV6 via een Type 2-aansluiting. De snelheid hangt af van uw thuislaadoplossing.</p>
+      <div class="spec-grid">
+        <div class="spec-item"><div class="spec-label">Max. AC laadvermogen</div><div class="spec-value">11<span class="spec-unit">kW</span></div></div>
+        <div class="spec-item"><div class="spec-label">Standaard WP</div><div class="spec-value">2,3<span class="spec-unit">kW</span></div></div>
+        <div class="spec-item"><div class="spec-label">Laadtijd 0→100% (11kW)</div><div class="spec-value">≈7,5<span class="spec-unit">uur</span></div></div>
+        <div class="spec-item"><div class="spec-label">Aansluiting</div><div class="spec-value">Type 2</div></div>
+      </div>
+      <h3>Laadschema instellen</h3>
+      <p>Stel een laadschema in om 's nachts te laden (goedkoper nachttarief):</p>
+      <ol>
+        <li>Sluit de laadkabel aan</li>
+        <li>Ga in het infotainmentsysteem naar <em>EV → Laadschema</em></li>
+        <li>Stel begintijd, eindtijd en doelpercentage in</li>
+        <li>Activeer het schema</li>
+      </ol>
+      <div class="info-box tip"><strong>💡 Tip</strong><p>Stel in via het Kia Connect app om de auto 's ochtends altijd op 80% klaar te hebben — het systeem berekent zelf wanneer het laden moet beginnen.</p></div>
+    `},
+    { id: 's503', title: 'Snelladen (DC)', content: `
+      <p>De EV6 GT-Line ondersteunt ultra-snel gelijkstroom laden (DC) via de CCS Combo 2-aansluiting.</p>
+      <div class="spec-grid">
+        <div class="spec-item"><div class="spec-label">Max. DC laadvermogen</div><div class="spec-value">233<span class="spec-unit">kW</span></div></div>
+        <div class="spec-item"><div class="spec-label">10% → 80%</div><div class="spec-value">≈18<span class="spec-unit">min</span></div></div>
+        <div class="spec-item"><div class="spec-label">10% → 100%</div><div class="spec-value">≈40<span class="spec-unit">min</span></div></div>
+        <div class="spec-item"><div class="spec-label">Accuvoltagearchitectuur</div><div class="spec-value">800<span class="spec-unit">V</span></div></div>
+      </div>
+      <h3>Accuconditioning voor snelladen</h3>
+      <p>De EV6 GT-Line conditioneert de accu automatisch als u een DC-snellader als bestemming instelt in de navigatie. Dit brengt de accutemperatuur op het ideale niveau voor maximale laadsnelheid. U ziet dit als <em>"Accu wordt voorbereid"</em> op het dashboard.</p>
+      <div class="info-box"><strong>ℹ Let op</strong><p>Op sommige publieke laadpalen (bijv. 400V CHAdeMO) is een adapter nodig — controleer altijd de compatibiliteit vooraf. Ionity en de meeste moderne CCS-palen bieden de volle 233 kW.</p></div>
+    `},
+    { id: 's504', title: 'V2L — Vehicle to Load', content: `
+      <p>De EV6 GT-Line kan via de <strong>V2L-adapter</strong> (Vehicle-to-Load) als mobiele stroomgenerator functioneren en externe apparaten van stroom voorzien.</p>
+      <div class="spec-grid">
+        <div class="spec-item"><div class="spec-label">Max. uitvoervermogen</div><div class="spec-value">3,6<span class="spec-unit">kW</span></div></div>
+        <div class="spec-item"><div class="spec-label">Spanning</div><div class="spec-value">230<span class="spec-unit">V AC</span></div></div>
+        <div class="spec-item"><div class="spec-label">Aansluiting</div><div class="spec-value">Type 2</div></div>
+        <div class="spec-item"><div class="spec-label">Intern stopcontact</div><div class="spec-value">1x 230V</div></div>
+      </div>
+      <h3>Extern gebruiken (V2L-adapter)</h3>
+      <ol>
+        <li>Zet de auto in accessoires-stand of READY.</li>
+        <li>Sluit de meegeleverde V2L-adapter aan op de laadpoort (AC-zijde).</li>
+        <li>Activeer V2L via het scherm: <em>EV → V2L</em>.</li>
+        <li>Sluit uw apparaat aan op het standaard stopcontact van de V2L-adapter.</li>
+      </ol>
+      <h3>Intern stopcontact</h3>
+      <p>In de bagageruimte bevindt zich een 230V stopcontact. Dit kan worden gebruikt zonder externe adapter, via <em>EV → V2L → Intern</em>.</p>
+      <div class="info-box warning"><strong>⚠ Waarschuwing</strong><p>Gebruik V2L alleen voor apparaten tot 3,6 kW. Overbelasting schakelt het systeem automatisch uit. Houd de accustand in de gaten — de auto waarschuwt bij kritiek lage lading.</p></div>
+    `}
+  ]
+},
+{
+  id: 'ch6', num: '6', title: 'Rijhulpsystemen (ADAS)',
+  sections: [
+    { id: 's601', title: 'Forward Collision-Avoidance Assist 2 (FCA 2)', content: `
+      <p>FCA 2 detecteert voetgangers, fietsers en voertuigen vóór u en waarschuwt of remt automatisch om een botsing te voorkomen of de impact te verminderen.</p>
+      <h3>Wat detecteert FCA 2?</h3>
+      <ul>
+        <li>Voertuigen (rijdend en stilstaand)</li>
+        <li>Voetgangers (dag en nacht)</li>
+        <li>Fietsers</li>
+        <li>Voertuigen die de rijbaan op rijden (kruispuntdetectie)</li>
+        <li>Voertuigen die uw rijbaan inrijden bij een bocht</li>
+      </ul>
+      <h3>Hoe werkt het?</h3>
+      <ol>
+        <li><strong>Visuele + akoestische waarschuwing</strong> bij nadering van een gevaar</li>
+        <li><strong>Remassistentie:</strong> vergroot rempedaalkracht als u zelf al remt maar niet genoeg</li>
+        <li><strong>Automatisch remmen:</strong> als een botsing dreigend is en u niet reageert</li>
+      </ol>
+      <p>In- en uitschakelen via het infotainmentscherm: <em>ADAS → FCA → Aan/Uit</em> en <em>Gevoeligheid: Hoog/Normaal/Laag</em>.</p>
+      <div class="info-box warning"><strong>⚠ Let op</strong><p>FCA is een hulpsysteem — het kan niet altijd alle gevaren detecteren. Blijf altijd zelf oplettend en rij met aangepaste snelheid.</p></div>
+    `},
+    { id: 's602', title: 'Lane Keeping & Lane Following Assist', content: `
+      <p>De EV6 GT-Line heeft twee rijbaanassistentiesystemen:</p>
+      <h3>Lane Keeping Assist (LKA)</h3>
+      <p>LKA detecteert wanneer u de rijbaanmarkering nadert zonder richting aan te geven en corrigeert het stuur licht. Bij een sterke afwijking geeft het systeem een waarschuwing.</p>
+      <h3>Lane Following Assist (LFA)</h3>
+      <p>LFA houdt de auto actief in het midden van de rijbaan door continue stuurinput — niet alleen bij het overschrijden van de markering. LFA werkt samen met Smart Cruise Control.</p>
+      <h3>Lane Change Assist</h3>
+      <p>Bij actieve navigatie stelt de auto voor om van rijbaan te wisselen en kan dit automatisch uitvoeren als u het richtingaanwijzerlampje inschakelt (bevestiging). Instelling: <em>ADAS → Rijbaan wisselen → Automatisch/Aanbeveling</em>.</p>
+    `},
+    { id: 's603', title: 'Smart Cruise Control & Highway Drive Assist 2', content: `
+      <p>Smart Cruise Control (SCC) handhaaft automatisch de ingestelde snelheid en de veilige afstand tot een voorganger.</p>
+      <h3>SCC bedienen</h3>
+      <ul>
+        <li><strong>SET +/-:</strong> stel gewenste snelheid in</li>
+        <li><strong>RES:</strong> hervatten na handmatig afbreken</li>
+        <li><strong>CANCEL:</strong> tijdelijk deactiveren</li>
+        <li><strong>Afstand ⟵⟶:</strong> stel volgafstand in (1–4 seconden)</li>
+      </ul>
+      <h3>Stop & Go</h3>
+      <p>SCC kan de auto volledig tot stilstand brengen in file en automatisch weer optrekken als de file doorstroomt (tot 3 seconden wachten). Bij langer wachten: druk gaspedaal of op RES.</p>
+      <h3>Highway Drive Assist 2 (HDA 2)</h3>
+      <p>HDA 2 combineert SCC met LFA voor semi-autonoom rijden op snelwegen. Het systeem past automatisch de snelheid aan bij bochten (via navigatiedata) en kan rijbaanwisselingen ondersteunen.</p>
+      <div class="info-box warning"><strong>⚠ Handen aan het stuur</strong><p>HDA 2 is een rijassistentiesysteem, geen zelfrijdende functie. Houd altijd beide handen aan het stuur. Het systeem geeft een waarschuwing als u te lang het stuur loslaat.</p></div>
+    `},
+    { id: 's604', title: 'Blind Spot, Achteruitrijassistentie & Parkeren', content: `
+      <h3>Blind-Spot Collision-Avoidance Assist (BCA)</h3>
+      <p>Detecteert voertuigen in de dode hoek via radar en waarschuwt met een lampje in de buitenspiegel. Bij inschakelen van de richtingaanwijzer terwijl er een voertuig in de dode hoek is: trilt het stuur en remt het systeem licht.</p>
+      <h3>Rear Cross-Traffic Collision-Avoidance Assist (RCCA)</h3>
+      <p>Bij achteruitrijden detecteert RCCA voertuigen die van links of rechts naderen. Het systeem remt automatisch bij dreigende botsing.</p>
+      <h3>Parkeer Collision-Avoidance Assist (PCA)</h3>
+      <p>Detecteert obstakels voor, achter en naast het voertuig bij parkeren en remt automatisch. Werkt op lage snelheid.</p>
+      <h3>Remote Smart Parking Assist (RSPA)</h3>
+      <p>Met de Smart Key kunt u de EV6 op afstand voor- of achteruitsturen in een parkeerplaats, zonder dat u in de auto zit. Handig in smalle garages.</p>
+      <ol>
+        <li>Verlaat de auto met de Smart Key op zak</li>
+        <li>Houd de <strong>Parkeer</strong>-knop op de sleutel ingedrukt</li>
+        <li>Druk op de <strong>▶ (voor)</strong> of <strong>◀ (achter)</strong> knop om te rijden</li>
+        <li>Laat los om te stoppen</li>
+      </ol>
+      <h3>Surround View Monitor (SVM)</h3>
+      <p>Het SVM-systeem combineert camerabeelden van alle vier zijden in een vogelvluchtweergave op het touchscreen. Activeer automatisch bij gebruik van achteruitrijkamera of via de <strong>SVM</strong>-knop.</p>
+    `}
+  ]
+},
+{
+  id: 'ch7', num: '7', title: 'Climatisering',
+  sections: [
+    { id: 's701', title: 'Klimaatregelingssysteem', content: `
+      <p>De EV6 GT-Line heeft een tweezone automatische klimaatregeling met warmtepomp — standaard bij GT-Line.</p>
+      <h3>Basisinstellingen</h3>
+      <ul>
+        <li><strong>Temperatuur (L/R):</strong> instelbaar per zone, 16°C–30°C, of MAX/MIN</li>
+        <li><strong>Ventilatorkracht:</strong> automatisch of handmatig (8 standen)</li>
+        <li><strong>Uitstroom:</strong> voetruimte / voorruit / gezicht / combinatie</li>
+        <li><strong>AUTO:</strong> het systeem regelt alles automatisch op ingestelde temperatuur</li>
+        <li><strong>SYNC:</strong> passagierszijde volgt bestuurdersinstellingen</li>
+      </ul>
+      <h3>Warmtepomp</h3>
+      <p>De warmtepomp verwarmt de cabine efficiënter dan een traditioneel verwarmingselement door warmte uit de buitenlucht te extraheren. Dit bespaart 30-50% energie bij koude omstandigheden t.o.v. een standaard elektrisch verwarmingselement, waardoor het rijbereik in de winter beter behouden blijft.</p>
+      <h3>Ventilatie buiten</h3>
+      <p>Druk op <strong>FRESH</strong> voor buitenlucht. Voor recirculatie (bijv. bij luchtvervuiling): druk op <strong>RECIRC</strong>. De auto schakelt automatisch naar buitenlucht als de CO₂-concentratie in de cabine te hoog wordt.</p>
+    `},
+    { id: 's702', title: 'Stoelverwarming, -ventilatie & stuurwielverwarming', content: `
+      <h3>Stoelverwarming</h3>
+      <p>Voor- en achterstoelen hebben verwarmingselementen ingebouwd. Bedien via het touchscreen of de knoppen op de middenconsole:</p>
+      <ul>
+        <li>3 warmteniveaus: laag ≈ 36°C, midden ≈ 40°C, hoog ≈ 44°C</li>
+        <li>Automatisch uitschakelen na ±30 minuten</li>
+      </ul>
+      <h3>Stoelventilatie</h3>
+      <p>De voorstoelen van de GT-Line hebben geperforeerd leer/Alcantara met geïntegreerde ventilatoren voor koeling. 3 niveaus. Het systeem blaast lucht door de stoelbekleding voor verkoeling.</p>
+      <h3>Stuurwielverwarming</h3>
+      <p>Druk op de <strong>stuurwiel ⌀</strong> knop op de middenconsole om de stuurwielverwarming in te schakelen. Het stuurwiel heeft één verwarmingsniveau. Schakelt automatisch uit na ±30 minuten.</p>
+      <div class="info-box tip"><strong>💡 Bereiktip</strong><p>Gebruik stoelverwarming en stuurwielverwarming in de winter i.p.v. de cabineverwarming op hoog te zetten. Dit bespaart accuenergie en vergroot het rijbereik.</p></div>
+    `},
+    { id: 's703', title: 'Vooraf conditioneren (Preconditioning)', content: `
+      <p>Met vooraf conditioneren brengt u de cabine en de accu op de gewenste temperatuur vóór u instapt — terwijl de auto nog is aangesloten op de lader.</p>
+      <h3>Instellen via de app</h3>
+      <ol>
+        <li>Open de <strong>Kia Connect</strong> app</li>
+        <li>Ga naar <em>Klimaat → Vooraf conditioneren</em></li>
+        <li>Stel de gewenste temperatuur in</li>
+        <li>Kies <em>Nu starten</em> of plan op vertrektijd</li>
+      </ol>
+      <h3>Instellen via het voertuig</h3>
+      <p>In het infotainmentsysteem: <em>EV → Klimaat voorinstelling</em>. Stel de vertrektijd in en de auto start automatisch de klimaatregeling.</p>
+      <div class="info-box tip"><strong>💡 Tip</strong><p>Vooraf conditioneren terwijl de auto is aangesloten kost geen accuvermogen — de energie komt van de lader. In de winter verbetert dit ook de laadsnelheid door de accu op temperatuur te brengen.</p></div>
+    `}
+  ]
+},
+{
+  id: 'ch8', num: '8', title: 'Infotainment & Navigatie',
+  sections: [
+    { id: 's801', title: 'AVNT Infotainmentsysteem', content: `
+      <p>De EV6 GT-Line heeft het geavanceerde <strong>AVNT Panoramisch Curved Display</strong>: twee 12,3" schermen (instrumentencluster + touchscreen) in één gebogen eenheid.</p>
+      <h3>Startscherm aanpassen</h3>
+      <p>Houd een tegel op het startscherm ingedrukt om de lay-out te bewerken. U kunt tegels verplaatsen, verwijderen of toevoegen vanuit de appenlijst.</p>
+      <h3>Instellingenmenu</h3>
+      <p>Via het tandwiel ⚙ rechtsboven bereikt u alle voertuig- en systeeminstellingen. Belangrijke categorieën:</p>
+      <ul>
+        <li><strong>Voertuig:</strong> rijhulpsystemen, lichten, vergrendeling</li>
+        <li><strong>Klimaat:</strong> aircobeheer, temperatuurweergave</li>
+        <li><strong>EV:</strong> laadschema, V2L, rijbereikdisplay</li>
+        <li><strong>Geluid:</strong> audioprofiel, spraakasssistentie</li>
+        <li><strong>Connectiviteit:</strong> Bluetooth, Wi-Fi, smartphone-integratie</li>
+        <li><strong>Navigatie:</strong> kaartweergave, snelheidslimieten, EV-laadstations</li>
+        <li><strong>Over:</strong> software versie, OTA update status</li>
+      </ul>
+      <h3>Schermreinigen</h3>
+      <p>Gebruik het <em>Reiniginsmodus</em> (Instellingen → Scherm → Reinigingsmodus) om het scherm te poetsen zonder ongewenste invoer te activeren.</p>
+    `},
+    { id: 's802', title: 'Apple CarPlay & Android Auto', content: `
+      <p>De EV6 GT-Line ondersteunt zowel bedrade als <strong>draadloze Apple CarPlay en Android Auto</strong>.</p>
+      <h3>Draadloos verbinden</h3>
+      <ol>
+        <li>Schakel Bluetooth en Wi-Fi in op uw telefoon</li>
+        <li>Ga in het voertuig naar <em>Connectiviteit → Smartphone</em></li>
+        <li>Selecteer uw telefoon uit de lijst of scan de QR-code</li>
+        <li>Bevestig de verbinding op uw telefoon</li>
+        <li>CarPlay/Android Auto start automatisch op het scherm</li>
+      </ol>
+      <h3>Bedraad verbinden</h3>
+      <p>Sluit de USB-kabel aan op een van de USB-poorten (USB-A of USB-C). CarPlay/Android Auto start automatisch.</p>
+      <div class="info-box tip"><strong>💡 Tip</strong><p>Bij draadloos verbinden hoeft u uw telefoon niet meer aan te sluiten op een kabel. De telefoon laadt draadloos op via de inductielader op de middenconsole.</p></div>
+    `},
+    { id: 's803', title: 'Navigatie & EV-routeplanning', content: `
+      <p>Het geïntegreerde navigatiesysteem van de EV6 GT-Line heeft specifieke EV-functies voor slimme routeplanning.</p>
+      <h3>EV-specifieke navigatiefuncties</h3>
+      <ul>
+        <li><strong>Bereikweergave:</strong> cirkel op de kaart toont hoe ver u kunt rijden met huidige lading</li>
+        <li><strong>Laadstopadvies:</strong> bij lange ritten adviseert de navigatie automatisch laadstops (met geschatte laadtijd)</li>
+        <li><strong>Accuconditioning onderweg:</strong> bij aankomst bij een DC-laadstop conditioneert de accu automatisch</li>
+        <li><strong>Reistijdoptimalisatie:</strong> systeem berekent snelste route rekening houdend met laadtijd</li>
+        <li><strong>Laadstationinfo:</strong> beschikbaarheid, laadvermogen en prijzen van partnerstations</li>
+      </ul>
+      <h3>Kaart bijwerken (OTA)</h3>
+      <p>Kaartupdates worden automatisch draadloos gedownload via Wi-Fi als de auto verbonden is. Controleer de status via <em>Navigatie → Instellingen → Kaartupdate</em>.</p>
+    `},
+    { id: 's804', title: 'OTA Software Updates & Kia Connect', content: `
+      <h3>Over-the-Air (OTA) Updates</h3>
+      <p>De EV6 GT-Line ontvangt software-updates draadloos voor het infotainmentsysteem, rijhulpsystemen en soms accubeheer (BMS). U hoeft niet naar de dealer voor updates.</p>
+      <ol>
+        <li>Verbind de auto met een Wi-Fi netwerk (<em>Instellingen → Connectiviteit → Wi-Fi</em>)</li>
+        <li>Het systeem controleert automatisch op updates</li>
+        <li>Bij beschikbare update: u ontvangt een melding op het scherm of in de app</li>
+        <li>Kies <em>Nu installeren</em> of plan voor later (bijv. 's nachts tijdens laden)</li>
+      </ol>
+      <h3>Kia Connect App</h3>
+      <p>Via de <strong>Kia Connect</strong> app (iOS & Android) beheert u uw EV6 op afstand:</p>
+      <ul>
+        <li>Laadstatus en -planning</li>
+        <li>Rijbereik en verbruiksstatistieken</li>
+        <li>Klimaatbeheer op afstand (vooraf conditioneren)</li>
+        <li>Vergrendelen/ontgrendelen</li>
+        <li>Voertuiglocatie</li>
+        <li>Digitale sleutel (delen)</li>
+        <li>Rijgeschiedenisrapport</li>
+      </ul>
+    `}
+  ]
+},
+{
+  id: 'ch9', num: '9', title: 'Verlichting & Zicht',
+  sections: [
+    { id: 's901', title: 'LED Matrixlampen & verlichting', content: `
+      <p>De EV6 GT-Line is standaard uitgerust met full-LED matrixkoplampen (afhankelijk van configuratie: IDD Pixel LED of standard LED).</p>
+      <h3>Verlichtingsmodi</h3>
+      <ul>
+        <li><strong>AUTO:</strong> lampen schakelen automatisch in/uit op basis van de buitenlichtsensor. Aanbevolen instelling.</li>
+        <li><strong>Dagrijlichten (DRL):</strong> altijd actief als de auto rijdt</li>
+        <li><strong>Dimlichten:</strong> handmatig of automatisch bij schemering</li>
+        <li><strong>Grootlichten:</strong> handmatig met de verlichting-hendel of automatisch via HBA</li>
+      </ul>
+      <h3>High Beam Assist (HBA)</h3>
+      <p>HBA schakelt automatisch tussen dim- en grootlichten op basis van tegemoetkomend verkeer, verlichte wegen en voertuigen voor u. Activeer via de verlichting-hendel (schakelaar naar voren houden).</p>
+      <h3>GT-Line Signatuurverlichting</h3>
+      <p>De GT-Line heeft een kenmerkende verlichtingssignatuur: de "sterlicht" DRL's aan de voorzijde en sequentiële LED-richtingaanwijzers. Bij vergrendelen/ontgrendelen voert de auto een welkomstlichtshow uit.</p>
+    `},
+    { id: 's902', title: 'Spiegels & camera\'s', content: `
+      <h3>Elektrisch verstelbare, verwarmde buitenspiegels</h3>
+      <p>De buitenspiegels zijn elektrisch verstelbaar en worden tegelijk met de achterruitsverwarming verwarmd. Instellingen worden bewaard per bestuurderprofileid.</p>
+      <h3>Automatisch invouwen</h3>
+      <p>De spiegels vouwen automatisch in bij vergrendelen. Instelling: <em>Voertuig → Spiegels → Automatisch invouwen bij vergrendeling</em>.</p>
+      <h3>Achteruitrijcamera</h3>
+      <p>De achteruitrijcamera activeert automatisch bij het inleggen van achteruitrijden. Het beeld verschijnt op het infotainmentscherm met hulplijnen voor:</p>
+      <ul>
+        <li>Rijbaanbegrenzing (links/rechts)</li>
+        <li>Volgweg-indicator (dynamisch, volgt stuurbeweging)</li>
+        <li>Afstandslijnen (rood/geel/groen)</li>
+      </ul>
+      <h3>Surround View Monitor (360°)</h3>
+      <p>SVM geeft een bovenaanzicht van de auto en directe omgeving. Schakel handmatig in via de <strong>SVM</strong>-knop of het touchscreen. Schakel tussen weergaves: voor, achter, vogelvlucht, 3D.</p>
+    `}
+  ]
+},
+{
+  id: 'ch10', num: '10', title: 'GT-Line Specificaties',
+  sections: [
+    { id: 's1001', title: 'Wat maakt de GT-Line bijzonder?', content: `
+      <p>De EV6 GT-Line is de sportief gestylde versie van de EV6 — niet te verwarren met de EV6 GT (de volledig afgestemde sportversie). De GT-Line combineert het bewezen EV6-platform met sportiever design en uitgebreidere uitrusting.</p>
+      <h3>GT-Line exterieur</h3>
+      <ul>
+        <li>Specifieke GT-Line voorbumper met sportieve inzetstukken</li>
+        <li>Contrasterende GT-Line achterbumper met diffusor</li>
+        <li>Zijskirts en drempelstukken</li>
+        <li>Geïntegreerde achterdakspoiler</li>
+        <li>GT-Line badges op de spatborden</li>
+        <li>20" of 21" diamantgeslepen lichtmetalen velgen (afhankelijk van variant)</li>
+        <li>Matrixkoplampen met GT-Line signatuur</li>
+      </ul>
+      <h3>GT-Line interieur</h3>
+      <ul>
+        <li>GT-Line sportstoelen met geperforeerd leer/microfiber en contraststiksels</li>
+        <li>GT-Line logo op de stoelen en deurpanelen</li>
+        <li>64-kleuren ambiance-interieurverlichting</li>
+        <li>Panoramisch glazen dak met elektrisch zonnescherm (optioneel)</li>
+        <li>Meridian premium geluidssysteem (14 luidsprekers, 860W)</li>
+        <li>Sportstuurwiel met verwarmingsfunctie</li>
+        <li>Alcantara/leer stuurwiel bekleding</li>
+      </ul>
+    `},
+    { id: 's1002', title: 'Technische gegevens EV6 GT-Line', content: `
+      <h3>EV6 GT-Line Long Range AWD (77,4 kWh)</h3>
+      <div class="spec-grid">
+        <div class="spec-item"><div class="spec-label">Systeemvermogen</div><div class="spec-value">239<span class="spec-unit">kW</span></div></div>
+        <div class="spec-item"><div class="spec-label">Systeemvermogen</div><div class="spec-value">325<span class="spec-unit">pk</span></div></div>
+        <div class="spec-item"><div class="spec-label">Koppel (systeem)</div><div class="spec-value">605<span class="spec-unit">Nm</span></div></div>
+        <div class="spec-item"><div class="spec-label">0–100 km/h</div><div class="spec-value">5,2<span class="spec-unit">sec</span></div></div>
+        <div class="spec-item"><div class="spec-label">Topsnelheid</div><div class="spec-value">185<span class="spec-unit">km/h</span></div></div>
+        <div class="spec-item"><div class="spec-label">WLTP bereik</div><div class="spec-value">484<span class="spec-unit">km</span></div></div>
+        <div class="spec-item"><div class="spec-label">Aandrijving</div><div class="spec-value">AWD</div></div>
+        <div class="spec-item"><div class="spec-label">Accu (bruto)</div><div class="spec-value">77,4<span class="spec-unit">kWh</span></div></div>
+      </div>
+      <h3>EV6 GT-Line Long Range 2WD (77,4 kWh)</h3>
+      <div class="spec-grid">
+        <div class="spec-item"><div class="spec-label">Vermogen</div><div class="spec-value">168<span class="spec-unit">kW</span></div></div>
+        <div class="spec-item"><div class="spec-label">Vermogen</div><div class="spec-value">228<span class="spec-unit">pk</span></div></div>
+        <div class="spec-item"><div class="spec-label">Koppel</div><div class="spec-value">350<span class="spec-unit">Nm</span></div></div>
+        <div class="spec-item"><div class="spec-label">0–100 km/h</div><div class="spec-value">7,3<span class="spec-unit">sec</span></div></div>
+        <div class="spec-item"><div class="spec-label">WLTP bereik</div><div class="spec-value">528<span class="spec-unit">km</span></div></div>
+        <div class="spec-item"><div class="spec-label">Aandrijving</div><div class="spec-value">2WD</div></div>
+      </div>
+      <h3>Afmetingen</h3>
+      <div class="spec-grid">
+        <div class="spec-item"><div class="spec-label">Lengte</div><div class="spec-value">4695<span class="spec-unit">mm</span></div></div>
+        <div class="spec-item"><div class="spec-label">Breedte</div><div class="spec-value">1890<span class="spec-unit">mm</span></div></div>
+        <div class="spec-item"><div class="spec-label">Hoogte</div><div class="spec-value">1550<span class="spec-unit">mm</span></div></div>
+        <div class="spec-item"><div class="spec-label">Wielbasis</div><div class="spec-value">2900<span class="spec-unit">mm</span></div></div>
+        <div class="spec-item"><div class="spec-label">Bagageruimte</div><div class="spec-value">490<span class="spec-unit">liter</span></div></div>
+        <div class="spec-item"><div class="spec-label">Frunk</div><div class="spec-value">52<span class="spec-unit">liter</span></div></div>
+      </div>
+    `}
+  ]
+},
+{
+  id: 'ch11', num: '11', title: 'Onderhoud',
+  sections: [
+    { id: 's1101', title: 'Onderhoudschema EV6', content: `
+      <p>De EV6 vereist aanzienlijk minder onderhoud dan een traditionele verbrandingsmotor. Er zijn geen olieverversingen, geen bougie-vervanging en minder slijtage aan het remsysteem.</p>
+      <h3>Jaarlijks / elke 15.000 km</h3>
+      <ul>
+        <li>Visuele inspectie koelvloeistof accu (laag controleren)</li>
+        <li>Ruitensproeiervloeistof bijvullen</li>
+        <li>Bandenspanning en profieldiepte controleren</li>
+        <li>Banden roteren (voor ↔ achter)</li>
+        <li>Remblokken en remschijven inspecteren</li>
+        <li>Aircofilter vervangen</li>
+        <li>Remvloeistof controleren</li>
+      </ul>
+      <h3>Elke 2 jaar</h3>
+      <ul>
+        <li>Remvloeistof vervangen</li>
+        <li>Pollenfilter vervangen</li>
+        <li>Koelsysteem thermisch managementsysteem inspecteren</li>
+      </ul>
+      <h3>Elke 5 jaar of 100.000 km</h3>
+      <ul>
+        <li>Koelvloeistof accu vervangen</li>
+      </ul>
+      <div class="info-box tip"><strong>💡 Tip</strong><p>Door intensief gebruik van regeneratief remmen slijten conventionele remschijven veel minder snel. Controleer ze wel regelmatig op roest door bij gelegenheid ook de mechanische remmen te gebruiken.</p></div>
+    `},
+    { id: 's1102', title: 'Banden en wieldruk', content: `
+      <h3>Aanbevolen bandenspanning (koud)</h3>
+      <table>
+        <tr><th>Variant</th><th>Voor</th><th>Achter</th></tr>
+        <tr><td>Standard (19")</td><td>2,5 bar (36 psi)</td><td>2,5 bar (36 psi)</td></tr>
+        <tr><td>GT-Line 20"</td><td>2,6 bar (38 psi)</td><td>2,7 bar (39 psi)</td></tr>
+        <tr><td>GT-Line 21"</td><td>2,7 bar (39 psi)</td><td>2,8 bar (41 psi)</td></tr>
+        <tr><td>Volbeladen</td><td>+0,3 bar</td><td>+0,3 bar</td></tr>
+      </table>
+      <h3>TPMS (Tyre Pressure Monitoring System)</h3>
+      <p>Het TPMS controleert continu de bandenspanning. Bij afwijking meer dan 25% van de aanbevolen spanning verschijnt het TPMS-lampje. Na het bijpompen: reset het systeem via <em>Voertuig → Banden → TPMS reset</em>.</p>
+      <h3>Reservewiel</h3>
+      <p>De EV6 GT-Line heeft geen reservewiel maar een noodset (reparatiespray + compressor) in de bagageruimte. Voor tijdelijk gebruik bij lekke band: volg de instructies op de spray-bus. Rijsnelheid beperkt tot 80 km/h, maximale rijafstand 200 km.</p>
+    `},
+    { id: 's1103', title: 'Vloeistoffen controleren', content: `
+      <h3>Ruitensproeiervloeistof</h3>
+      <p>De vulopening bevindt zich in het motorruimte (frunk). Gebruik een vorstbestendige ruitensproeier vloeistof (minimaal -20°C in de winter). Controleer het peil regelmatig — de EV6 heeft een laag-vloeistof waarschuwing.</p>
+      <h3>Remvloeistof</h3>
+      <p>De remvloeistof is zichtbaar in het remvloeistofreservoir (motorruimte). Het peil moet tussen de MIN- en MAX-markering blijven. Gebruik uitsluitend <strong>DOT 4</strong> remvloeistof. Laag peil kan wijzen op rembloklijtage — laat inspecteren.</p>
+      <h3>Accukoelvloeistof</h3>
+      <p>De koelvloeistof voor het thermisch managementsysteem van de accu mag alleen door een Kia-dealer of gecertificeerde elektrovoertuig-technicus worden gecontroleerd en bijgevuld. Open het systeem nooit zelf.</p>
+      <div class="info-box warning"><strong>⚠ Waarschuwing</strong><p>Kom nooit in de buurt van het hoogspanningssysteem. De oranje kabels en componenten staan onder gevaarlijk hoge spanning (tot 800V). Alleen bevoegde technici mogen hier aan werken.</p></div>
+    `}
+  ]
+},
+{
+  id: 'ch12', num: '12', title: 'Noodsituaties',
+  sections: [
+    { id: 's1201', title: 'Lekke band — noodreparatie', content: `
+      <p>De EV6 GT-Line heeft geen traditioneel reservewiel. In de bagageruimte bevindt zich een noodreparatieset.</p>
+      <h3>Noodreparatieset gebruiken</h3>
+      <ol>
+        <li>Parkeer veilig, zet de auto uit en activeer de gevarendriehoek / hazardlichten</li>
+        <li>Haal de bandenreparatiespray en compressor uit de bagageruimte</li>
+        <li>Controleer of het lek niet in het zijvlak zit (dan werkt spray niet — sleep auto dan)</li>
+        <li>Schud de spraybus goed, schroef de slang op het ventiel van de lekke band</li>
+        <li>Injecteer de volledige inhoud van de spraybus</li>
+        <li>Sluit de compressor aan en pomp de band op tot de aanbevolen spanning + 0,5 bar</li>
+        <li>Rij direct 10 minuten langzaam (max. 80 km/h) zodat de kit zich verdeelt</li>
+        <li>Stop en controleer opnieuw de bandenspanning</li>
+        <li>Breng de auto zo snel mogelijk naar een bandenspecialist of dealer</li>
+      </ol>
+      <div class="info-box warning"><strong>⚠ Maximaal 200 km rijden op noodreparatie, max. 80 km/h</strong><p>Noodreparatie is tijdelijk. Laat de band altijd zo snel mogelijk professioneel repareren of vervangen.</p></div>
+    `},
+    { id: 's1202', title: '12V hulpaccu', content: `
+      <p>Naast de grote rijaccu heeft de EV6 een conventionele 12V hulpaccu (AGM type) voor de elektronica en het comfort. Deze laadt automatisch op via de omvormer als de rijaccu geladen is.</p>
+      <h3>Wanneer is de 12V accu leeg?</h3>
+      <ul>
+        <li>Langdurig parkeren (weken) zonder te laden of te rijden</li>
+        <li>Veel gebruik van elektronica met uitgeschakelde auto (radio, lichten)</li>
+      </ul>
+      <h3>Starthulp geven / ontvangen</h3>
+      <ol>
+        <li>De 12V aansluitpunten bevinden zich in de <strong>motorruimte (frunk)</strong>, aan de rechterachterzijde</li>
+        <li>Sluit rode kabel aan op + pool EV6, dan + pool hulpvoertuig</li>
+        <li>Sluit zwarte kabel aan op - pool hulpvoertuig, dan massa (aardingspunt) EV6</li>
+        <li>Start het hulpvoertuig en wacht 5 minuten</li>
+        <li>Druk START op de EV6 — systemen starten op</li>
+        <li>Verwijder de kabels in omgekeerde volgorde</li>
+      </ol>
+      <div class="info-box warning"><strong>⚠ Nooit de hoofdrijaccu gebruiken voor starthulp</strong><p>De 800V rijaccu is NIET bedoeld voor starthulp en mag NOOIT worden aangesloten op externe voertuigen. Gebruik uitsluitend de 12V aansluitpunten in de frunk.</p></div>
+    `},
+    { id: 's1203', title: 'eCall & noodoproepen', content: `
+      <p>De EV6 GT-Line is uitgerust met <strong>eCall</strong>, het Europese automatische noodoproepsysteem.</p>
+      <h3>Automatische eCall</h3>
+      <p>Bij een ernstige botsing (airbagontplooiing) belt het systeem automatisch het Europese alarmnummer <strong>112</strong> en stuurt locatiegegevens door. Dit werkt zelfs als de bestuurder buiten bewustzijn is.</p>
+      <h3>Handmatige noodoproep</h3>
+      <p>Druk op de <strong>SOS-knop</strong> (rood, boven de achteruitrijkspiegel) om handmatig verbinding te maken met de Kia Connect-meldkamer of hulpdiensten.</p>
+      <h3>Kia Connect Assistance</h3>
+      <p>Via de Kia Connect app of de knop in het voertuig kunt u rechtstreeks contact opnemen met Kia Roadside Assistance voor pech onderweg.</p>
+    `},
+    { id: 's1204', title: 'Afslepen & bergingssituaties', content: `
+      <div class="info-box warning"><strong>⚠ Kritieke informatie voor bergers</strong><p>De EV6 is een elektrisch voertuig met een 800V hoogspanningssysteem. Informeer de bergingsdienst altijd over het elektrische karakter van het voertuig.</p></div>
+      <h3>Veilig afslepen</h3>
+      <ul>
+        <li>De EV6 kan worden gesleept op een dieplader (voorkeur) — alle wielen van de grond</li>
+        <li><strong>Niet slepen over de weg</strong> (4 wielen op de grond) — de elektromotoren worden dan als generator gebruikt wat schade kan veroorzaken</li>
+        <li>Sleeppunt voor: gebruik de meegeleverde sleephaak (in de kofferbak) in de opening onder de voorbumper</li>
+        <li>Sleeppunt achter: idem, opening in de achterbumper</li>
+      </ul>
+      <h3>Schakel naar Neutraal (N)</h3>
+      <p>Als de auto korte afstand verplaatst moet worden (bijv. op parkeerplaats), zet de versnellingspook in <strong>N</strong>. De auto kan dan worden geduwd. Bij uitgeschakelde 12V accu: gebruik de mechanische N-schakelaar onder de middenconsole (raadpleeg dealer).</p>
+    `}
+  ]
+},
+{
+  id: 'ch13', num: '13', title: 'Snelle referentie',
+  sections: [
+    { id: 's1301', title: 'Meest gebruikte functies — snel overzicht', content: `
+      <table>
+        <tr><th>Actie</th><th>Hoe</th></tr>
+        <tr><td>Auto starten</td><td>Voet op rem + druk START/STOP</td></tr>
+        <tr><td>Laadklep openen</td><td>Druk op klep (voorzijde rechts)</td></tr>
+        <tr><td>V2L activeren</td><td>EV → V2L → Aan op touchscreen</td></tr>
+        <tr><td>Rijmodus wisselen</td><td>DRIVE MODE knop middenconsole</td></tr>
+        <tr><td>i-Pedal activeren</td><td>Lang drukken rechter paddle achter stuur</td></tr>
+        <tr><td>Auto Hold</td><td>HOLD knop op middenconsole</td></tr>
+        <tr><td>Laadschema</td><td>EV → Laadschema → Nieuw schema</td></tr>
+        <tr><td>Vooraf conditioneren</td><td>Kia Connect app → Klimaat</td></tr>
+        <tr><td>HDA 2 activeren</td><td>SCC inschakelen → LFA knop</td></tr>
+        <tr><td>Spiegels invouwen</td><td>Automatisch bij vergrendeling of handmatig via spiegel-knop</td></tr>
+        <tr><td>Stuurwiel verwarming</td><td>⌀ knop op middenconsole</td></tr>
+        <tr><td>Spraakherkenning</td><td>Microfoonknop stuurwiel of "Hello Kia"</td></tr>
+        <tr><td>360° camera</td><td>SVM-knop of via touchscreen</td></tr>
+        <tr><td>OTA update</td><td>Instellingen → Over → Update controleren</td></tr>
+        <tr><td>Accu status</td><td>EV → Accu status of in instrument cluster</td></tr>
+      </table>
+    `},
+    { id: 's1302', title: 'Handige contacten & bronnen', content: `
+      <ul>
+        <li><strong>Kia Nederland klantenservice:</strong> 0800-543 3100 (gratis)</li>
+        <li><strong>Kia Roadside Assistance:</strong> 0800-543 3200 (24/7)</li>
+        <li><strong>Kia Connect app:</strong> iOS App Store & Google Play</li>
+        <li><strong>Officiële webhandleiding:</strong> <a href="http://webmanual.kia.com" target="_blank">webmanual.kia.com</a></li>
+        <li><strong>Kia NL handleidingen:</strong> <a href="https://www.kia.com/nl" target="_blank">kia.com/nl</a> → Service → Handleidingen</li>
+        <li><strong>EV6 forum (NL):</strong> elektrischeauto.nl & ev6forum.nl</li>
+        <li><strong>Laadnetwerk NL:</strong> Fastned, Ionity, Allego, Vattenfall</li>
+      </ul>
+      <div class="info-box tip"><strong>💡 Let op</strong><p>Deze app-handleiding is een referentiegids samengesteld op basis van officiële Kia-documentatie. Voor de meest actuele en volledige informatie raadpleegt u altijd de officiële Kia-webhandleiding of uw dealer. Specificaties kunnen afwijken per bouwjaar en uitvoering.</p></div>
+    `}
+  ]
+}
+];
+
+// ============================
+// APP STATE
+// ============================
+let bookmarks = JSON.parse(localStorage.getItem('ev6_bookmarks') || '[]');
+let highlights = JSON.parse(localStorage.getItem('ev6_highlights') || '{}');
+let highlightMode = false;
+
+// ============================
+// BUILD NAVIGATION
+// ============================
+function buildNav() {
+  const nav = document.getElementById('chapter-nav');
+  nav.innerHTML = CHAPTERS.map(ch => `
+    <div class="chapter-nav-item" data-id="${ch.id}" onclick="scrollToChapter('${ch.id}')">
+      <span class="chapter-nav-num">${ch.num}</span>
+      <span class="chapter-nav-title">${ch.title}</span>
+    </div>
+  `).join('');
+}
+
+function scrollToChapter(id) {
+  closeSidebar();
+  const el = document.getElementById(id);
+  if (el) {
+    const offset = document.body.style.paddingTop.replace('px','') || 108;
+    const top = el.getBoundingClientRect().top + window.scrollY - 110;
+    window.scrollTo({ top, behavior: 'smooth' });
+  }
+}
+
+// ============================
+// BUILD MAIN CONTENT
+// ============================
+function buildContent() {
+  const view = document.getElementById('main-view');
+  view.innerHTML = CHAPTERS.map(ch => `
+    <section class="chapter" id="${ch.id}">
+      <div class="chapter-header">
+        <div class="chapter-number">${ch.num}</div>
+        <h1 class="chapter-title">${ch.title}</h1>
+      </div>
+      ${ch.sections.map(sec => buildSection(sec, ch)).join('')}
+    </section>
+  `).join('');
+  // Apply saved highlights
+  applyStoredHighlights();
+}
+
+function buildSection(sec, ch) {
+  const isBookmarked = bookmarks.some(b => b.id === sec.id);
+  return `
+    <div class="section" id="${sec.id}">
+      <div class="section-header" onclick="toggleSection('${sec.id}')">
+        <h2 class="section-title">${sec.title}</h2>
+        <button class="section-bm-btn ${isBookmarked ? 'bookmarked' : ''}"
+          onclick="event.stopPropagation(); toggleBookmark('${sec.id}','${sec.title}','${ch.title}')"
+          title="${isBookmarked ? 'Bladwijzer verwijderen' : 'Bladwijzer toevoegen'}">
+          ${isBookmarked ? '🔖' : '🏷️'}
+        </button>
+        <span class="section-toggle">▾</span>
+      </div>
+      <div class="section-body">${sec.content}</div>
+    </div>
+  `;
+}
+
+function toggleSection(id) {
+  const sec = document.getElementById(id);
+  sec.classList.toggle('collapsed');
+}
+
+// ============================
+// BOOKMARKS
+// ============================
+function toggleBookmark(id, title, chapter) {
+  const idx = bookmarks.findIndex(b => b.id === id);
+  if (idx >= 0) {
+    bookmarks.splice(idx, 1);
+  } else {
+    bookmarks.push({ id, title, chapter });
+  }
+  localStorage.setItem('ev6_bookmarks', JSON.stringify(bookmarks));
+  // Update UI
+  const btn = document.querySelector(`#${id} .section-bm-btn`);
+  if (btn) {
+    btn.className = 'section-bm-btn ' + (bookmarks.some(b => b.id === id) ? 'bookmarked' : '');
+    btn.innerHTML = bookmarks.some(b => b.id === id) ? '🔖' : '🏷️';
+  }
+}
+
+function renderBookmarks() {
+  const list = document.getElementById('bm-list');
+  if (bookmarks.length === 0) {
+    list.innerHTML = '<div id="bm-empty"><p style="font-size:2em">🏷️</p><p style="margin-top:8px">Nog geen bladwijzers.<br>Tik op 🏷️ naast een onderwerp om het op te slaan.</p></div>';
+    return;
+  }
+  list.innerHTML = bookmarks.map(b => `
+    <div class="bm-item" onclick="jumpToSection('${b.id}')">
+      <div class="bm-item-text">
+        <div class="bm-item-chapter">${b.chapter}</div>
+        <div class="bm-item-title">${b.title}</div>
+      </div>
+      <button class="bm-remove" onclick="event.stopPropagation(); removeBookmark('${b.id}')" title="Verwijderen">✕</button>
+    </div>
+  `).join('');
+}
+
+function removeBookmark(id) {
+  bookmarks = bookmarks.filter(b => b.id !== id);
+  localStorage.setItem('ev6_bookmarks', JSON.stringify(bookmarks));
+  // Update section icon
+  const btn = document.querySelector(`#${id} .section-bm-btn`);
+  if (btn) { btn.className = 'section-bm-btn'; btn.innerHTML = '🏷️'; }
+  renderBookmarks();
+}
+
+function jumpToSection(id) {
+  closeBMModal();
+  const el = document.getElementById(id);
+  if (el) {
+    el.classList.remove('collapsed');
+    const top = el.getBoundingClientRect().top + window.scrollY - 110;
+    window.scrollTo({ top, behavior: 'smooth' });
+  }
+}
+
+// ============================
+// SEARCH
+// ============================
+function doSearch(query) {
+  const q = query.trim().toLowerCase();
+  const mainView = document.getElementById('main-view');
+  const searchResults = document.getElementById('search-results');
+  const searchList = document.getElementById('search-list');
+  const searchEmpty = document.getElementById('search-empty');
+  const searchCount = document.getElementById('search-count');
+
+  document.getElementById('search-clear').style.display = q ? 'block' : 'none';
+
+  if (!q) {
+    searchResults.classList.remove('active');
+    mainView.style.display = '';
+    return;
+  }
+
+  searchResults.classList.add('active');
+  mainView.style.display = 'none';
+
+  const results = [];
+  CHAPTERS.forEach(ch => {
+    ch.sections.forEach(sec => {
+      const plainContent = sec.content.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+      const titleMatch = sec.title.toLowerCase().includes(q);
+      const contentMatch = plainContent.toLowerCase().includes(q);
+      if (titleMatch || contentMatch) {
+        const idx = plainContent.toLowerCase().indexOf(q);
+        const snippet = idx >= 0
+          ? plainContent.substring(Math.max(0, idx - 60), idx + 80)
+          : plainContent.substring(0, 120);
+        const highlightedSnippet = snippet.replace(
+          new RegExp(`(${escapeRegex(q)})`, 'gi'),
+          '<span class="search-highlight">$1</span>'
+        );
+        const highlightedTitle = sec.title.replace(
+          new RegExp(`(${escapeRegex(q)})`, 'gi'),
+          '<span class="search-highlight">$1</span>'
+        );
+        results.push({ sec, ch, snippet: highlightedSnippet, title: highlightedTitle });
+      }
+    });
+  });
+
+  if (results.length === 0) {
+    searchList.innerHTML = '';
+    searchEmpty.style.display = 'block';
+    searchCount.textContent = '';
+  } else {
+    searchEmpty.style.display = 'none';
+    searchCount.textContent = `${results.length} resultaat${results.length !== 1 ? 'en' : ''} gevonden`;
+    searchList.innerHTML = results.map(r => `
+      <div class="search-result-item" onclick="gotoSection('${r.sec.id}')">
+        <div class="search-result-chapter">Hoofdstuk ${r.ch.num}: ${r.ch.title}</div>
+        <div class="search-result-title">${r.title}</div>
+        <div class="search-result-snippet">…${r.snippet}…</div>
+      </div>
+    `).join('');
+  }
+}
+
+function gotoSection(id) {
+  document.getElementById('search-input').value = '';
+  document.getElementById('search-clear').style.display = 'none';
+  document.getElementById('search-results').classList.remove('active');
+  document.getElementById('main-view').style.display = '';
+  setTimeout(() => jumpToSection(id), 50);
+}
+
+function escapeRegex(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+// ============================
+// HIGHLIGHT SYSTEM
+// ============================
+function applyStoredHighlights() {
+  Object.entries(highlights).forEach(([id, nodes]) => {
+    // Highlights are applied by wrapping text — complex to restore exactly
+    // We store them simply as markers for now
+  });
+}
+
+function setupHighlightListeners() {
+  document.addEventListener('mouseup', handleSelectionEnd);
+  document.addEventListener('touchend', handleSelectionEnd);
+
+  document.getElementById('highlight-apply').addEventListener('click', () => {
+    applyHighlight();
+  });
+  document.getElementById('highlight-remove').addEventListener('click', () => {
+    removeHighlightFromSelection();
+  });
+  document.getElementById('highlight-cancel').addEventListener('click', () => {
+    document.getElementById('highlight-toolbar').classList.remove('visible');
+    window.getSelection()?.removeAllRanges();
+  });
+}
+
+function handleSelectionEnd() {
+  if (!highlightMode) return;
+  setTimeout(() => {
+    const sel = window.getSelection();
+    if (sel && sel.toString().trim().length > 2) {
+      document.getElementById('highlight-toolbar').classList.add('visible');
+    } else {
+      document.getElementById('highlight-toolbar').classList.remove('visible');
+    }
+  }, 100);
+}
+
+function applyHighlight() {
+  const sel = window.getSelection();
+  if (!sel || sel.rangeCount === 0) return;
+  const range = sel.getRangeAt(0);
+  try {
+    const span = document.createElement('span');
+    span.className = 'user-highlight';
+    range.surroundContents(span);
+  } catch (e) {
+    // Complex selection across elements
+    const span = document.createElement('span');
+    span.className = 'user-highlight';
+    range.extractContents();
+    span.appendChild(range.extractContents());
+    range.insertNode(span);
+  }
+  sel.removeAllRanges();
+  document.getElementById('highlight-toolbar').classList.remove('visible');
+}
+
+function removeHighlightFromSelection() {
+  const highlights = document.querySelectorAll('.user-highlight');
+  const sel = window.getSelection();
+  if (sel && sel.rangeCount > 0) {
+    const range = sel.getRangeAt(0);
+    highlights.forEach(h => {
+      if (range.intersectsNode(h)) {
+        const parent = h.parentNode;
+        while (h.firstChild) parent.insertBefore(h.firstChild, h);
+        parent.removeChild(h);
+      }
+    });
+  }
+  sel?.removeAllRanges();
+  document.getElementById('highlight-toolbar').classList.remove('visible');
+}
+
+// ============================
+// SIDEBAR
+// ============================
+function openSidebar() {
+  document.getElementById('sidebar').classList.add('open');
+  document.getElementById('overlay').classList.add('visible');
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('visible');
+}
+
+// ============================
+// BOOKMARKS MODAL
+// ============================
+function openBMModal() { renderBookmarks(); document.getElementById('bm-modal').classList.add('open'); }
+function closeBMModal() { document.getElementById('bm-modal').classList.remove('open'); }
+
+// ============================
+// THEME
+// ============================
+function initTheme() {
+  const saved = localStorage.getItem('ev6_theme') || 'dark';
+  document.documentElement.setAttribute('data-theme', saved);
+  document.getElementById('theme-btn').textContent = saved === 'dark' ? '☀️' : '🌙';
+}
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute('data-theme');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('ev6_theme', next);
+  document.getElementById('theme-btn').textContent = next === 'dark' ? '☀️' : '🌙';
+}
+
+// ============================
+// ACTIVE CHAPTER HIGHLIGHT
+// ============================
+function updateActiveChapter() {
+  const chapters = document.querySelectorAll('.chapter');
+  const navItems = document.querySelectorAll('.chapter-nav-item');
+  let active = null;
+  chapters.forEach(ch => {
+    const rect = ch.getBoundingClientRect();
+    if (rect.top <= 130) active = ch.id;
+  });
+  navItems.forEach(item => {
+    item.classList.toggle('active', item.dataset.id === active);
+  });
+}
+
+// ============================
+// SERVICE WORKER
+// ============================
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+
+// ============================
+// EVENT LISTENERS
+// ============================
+document.getElementById('menu-btn').addEventListener('click', openSidebar);
+document.getElementById('sidebar-close').addEventListener('click', closeSidebar);
+document.getElementById('overlay').addEventListener('click', closeSidebar);
+document.getElementById('bookmark-list-btn').addEventListener('click', openBMModal);
+document.getElementById('bm-close').addEventListener('click', closeBMModal);
+document.getElementById('bm-backdrop').addEventListener('click', closeBMModal);
+document.getElementById('theme-btn').addEventListener('click', toggleTheme);
+
+document.getElementById('search-input').addEventListener('input', e => doSearch(e.target.value));
+document.getElementById('search-input').addEventListener('search', e => doSearch(e.target.value));
+document.getElementById('search-clear').addEventListener('click', () => {
+  document.getElementById('search-input').value = '';
+  doSearch('');
+});
+
+document.getElementById('fab-highlight').addEventListener('click', () => {
+  highlightMode = !highlightMode;
+  document.getElementById('fab-highlight').classList.toggle('active', highlightMode);
+  document.getElementById('fab-highlight').title = highlightMode ? 'Markeermodus UIT' : 'Markeermodus AAN';
+  if (!highlightMode) document.getElementById('highlight-toolbar').classList.remove('visible');
+  document.body.style.userSelect = highlightMode ? 'text' : '';
+  document.body.style.WebkitUserSelect = highlightMode ? 'text' : '';
+});
+
+window.addEventListener('scroll', updateActiveChapter, { passive: true });
+
+// ============================
+// INIT
+// ============================
+initTheme();
+buildNav();
+buildContent();
+setupHighlightListeners();
+updateActiveChapter();
+</script>
+</body>
+</html>
